@@ -59,7 +59,7 @@ export function Services({ onReady }: ServicesProps) {
                 <h3 className="text-2xl font-display font-bold tracking-wide">
                   {service.name}
                 </h3>
-                <p className="font-serif text-body-lg text-[var(--color-text)] leading-relaxed max-w-md mx-auto lg:mx-0">
+                <p className="font-serif text-body-lg text-[var(--color-text)] leading-[1.35] max-w-md mx-auto lg:mx-0">
                   {service.description}
                 </p>
               </motion.div>
@@ -76,7 +76,7 @@ export function Services({ onReady }: ServicesProps) {
                 <h3 className="text-2xl font-display font-bold tracking-wide">
                   {service.name}
                 </h3>
-                <p className="font-serif text-body-lg text-[var(--color-text)] leading-relaxed max-w-md mx-auto lg:mx-0">
+                <p className="font-serif text-body-lg text-[var(--color-text)] leading-[1.35] max-w-md mx-auto lg:mx-0">
                   {service.description}
                 </p>
               </motion.div>
@@ -89,9 +89,9 @@ export function Services({ onReady }: ServicesProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-20px" }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-16 lg:mt-24 text-center max-w-3xl mx-auto px-4"
+          className="mt-16 lg:mt-24 text-center max-w-3xl xl:max-w-none mx-auto px-4"
         >
-          <p className="font-serif italic text-lg lg:text-xl text-[var(--color-text)]/80">
+          <p className="font-serif italic text-lg lg:text-xl text-[var(--color-text)]/80 xl:whitespace-nowrap">
             Cada servicio incluye asesoría profesional para encontrar el estilo
             que mejor se adapte a tu imagen.
           </p>

@@ -15,7 +15,7 @@ export function BlogPreview() {
             <h2 className="text-display-lg font-bold mb-2">
               SUCURSAL BARBERÍA SUECIA
             </h2>
-            <p className="font-serif text-body-lg mb-8 leading-relaxed text-left">
+            <p className="font-serif text-body-lg mb-8 leading-[1.35] text-left">
               Me encuentras en el corazón de Providencia, a pasos de Metro Los
               Leones, en <span className="font-semibold">BARBERÍA SUECIA</span>.
             </p>

@@ -70,7 +70,7 @@ export function ProductHighlight() {
             <h2 className="text-display-lg font-bold mb-2">
               EMBAJADOR BLACK RABBIT
             </h2>
-            <span className="font-serif text-body-lg mb-8 leading-relaxed text-white text-justify">
+            <div className="font-serif text-body-lg mb-8 text-white text-justify leading-[1.35] [&>p]:m-0 [&>p+p]:mt-5">
               <p>
                 La calidad de un gran corte también depende de los productos que
                 lo acompañan. Por eso trabajamos con Black Rabbit, una marca
@@ -88,7 +88,7 @@ export function ProductHighlight() {
                 servicio para garantizar la mejor experiencia posible para
                 nuestros clientes.
               </p>
-            </span>
+            </div>
           </div>
 
           {/* Image */}
