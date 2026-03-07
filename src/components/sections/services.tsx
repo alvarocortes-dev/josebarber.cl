@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { SERVICES } from "@/data/services";
 import { SectionWrapper } from "@/components/shared/section-wrapper";
@@ -7,10 +8,20 @@ import { motion } from "framer-motion";
 import { staggerContainer, fadeInUp } from "@/lib/motion";
 import { MediaColorToggle } from "@/components/shared/media-color-toggle";
 
-export function Services() {
+interface ServicesProps {
+  onReady?: () => void;
+}
+
+export function Services({ onReady }: ServicesProps) {
   const mid = Math.ceil(SERVICES.length / 2);
   const leftColumn = SERVICES.slice(0, mid);
   const rightColumn = SERVICES.slice(mid);
+  const [iconReady, setIconReady] = useState(false);
+
+  useEffect(() => {
+    if (!iconReady) return;
+    onReady?.();
+  }, [iconReady, onReady]);
 
   return (
     <SectionWrapper id="servicios" className="py-16 lg:py-24 bg-[#EEE]">
@@ -30,6 +41,7 @@ export function Services() {
                 width={72}
                 height={72}
                 className="w-16 h-16 object-contain grayscale transition-[filter] duration-800 lg:group-hover:grayscale-0 group-data-[mobile-color=true]:grayscale-0"
+                onLoad={() => setIconReady(true)}
               />
             </MediaColorToggle>
             <h2 className="text-display-xl font-semibold tracking-tight">

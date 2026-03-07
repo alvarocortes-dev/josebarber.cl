@@ -70,3 +70,19 @@ En Vercel:
 1. Ir al historial de deployments.
 2. Seleccionar el último deployment estable.
 3. Promover a producción.
+
+## 7) Validación de carga inicial y lazy-loading
+
+Comportamiento esperado al entrar al sitio:
+
+1. El navbar aparece primero con transición de `800ms`.
+2. Luego se muestra Hero (`div` principal de galería).
+3. Luego se muestra Servicios (`section#servicios`).
+4. El resto de secciones se habilita después de confirmar carga inicial.
+
+Checklist visual:
+
+- No deben verse imágenes intermedias incorrectas al hidratar.
+- No deben aparecer filtros erróneos durante la entrada inicial.
+- La transición debe sentirse continua en desktop y mobile.
+- El scroll debe mantener lazy-loading visual en secciones posteriores.

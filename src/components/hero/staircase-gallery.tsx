@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { GallerySlide } from "@/types/gallery";
@@ -13,17 +13,22 @@ import { MediaColorToggle } from "@/components/shared/media-color-toggle";
 interface StaircaseGalleryProps {
   slides: GallerySlide[];
   autoplayInterval?: number;
+  onInitialMediaReady?: () => void;
 }
 
 export function StaircaseGallery({
   slides,
   autoplayInterval = 6000,
+  onInitialMediaReady,
 }: StaircaseGalleryProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState(0); // 1 for next, -1 for prev
+  const [direction, setDirection] = useState(0);
+  const [leftReady, setLeftReady] = useState(false);
+  const [rightReady, setRightReady] = useState(false);
+  const readyNotified = useRef(false);
+  const hydrated = useMediaQuery("(min-width: 0px)");
   const isDesktop = useMediaQuery("(min-width: 1024px)");
 
-  // Autoplay
   useEffect(() => {
     if (autoplayInterval === 0) return;
     const timer = setInterval(() => {
@@ -33,6 +38,19 @@ export function StaircaseGallery({
     return () => clearInterval(timer);
   }, [autoplayInterval, slides.length]);
 
+  useEffect(() => {
+    if (!hydrated || readyNotified.current) return;
+    if (isDesktop && leftReady && rightReady) {
+      readyNotified.current = true;
+      onInitialMediaReady?.();
+      return;
+    }
+    if (!isDesktop && leftReady) {
+      readyNotified.current = true;
+      onInitialMediaReady?.();
+    }
+  }, [hydrated, isDesktop, leftReady, onInitialMediaReady, rightReady]);
+
   const handleDotClick = (index: number) => {
     setDirection(index > currentIndex ? 1 : -1);
     setCurrentIndex(index);
@@ -40,7 +58,6 @@ export function StaircaseGallery({
 
   const currentSlide = slides[currentIndex];
 
-  // Variants for desktop staircase effect
   const leftVariants = {
     enter: (dir: number) => ({ y: dir * 100 + "%" }),
     center: { y: "0%" },
@@ -61,8 +78,16 @@ export function StaircaseGallery({
     },
   };
 
+  if (!hydrated) {
+    return (
+      <div className="w-full container-main min-h-[780px] grid grid-cols-1 lg:grid-cols-2 items-center">
+        <div className="w-full h-[620px] border border-[var(--color-border)] bg-[var(--color-bg)]" />
+        <div className="hidden lg:block w-full h-[620px]" />
+      </div>
+    );
+  }
+
   if (!isDesktop) {
-    // Mobile Carousel Implementation
     return (
       <div className="relative w-full min-h-[calc(100svh-5rem)] overflow-hidden bg-[var(--color-bg)]">
         <AnimatePresence mode="wait" initial={false}>
@@ -81,6 +106,11 @@ export function StaircaseGallery({
                 fill
                 className="object-cover grayscale transition-[filter] duration-800 lg:group-hover:grayscale-0 group-data-[mobile-color=true]:grayscale-0"
                 priority={currentIndex === 0}
+                onLoad={() => {
+                  if (currentIndex === 0) {
+                    setLeftReady(true);
+                  }
+                }}
               />
               <div className="absolute inset-0 bg-black/10" />
             </MediaColorToggle>
@@ -143,6 +173,11 @@ export function StaircaseGallery({
                 fill
                 className="object-cover object-center grayscale transition-[filter] duration-800 lg:group-hover:grayscale-0 group-data-[mobile-color=true]:grayscale-0"
                 priority={currentIndex === 0}
+                onLoad={() => {
+                  if (currentIndex === 0) {
+                    setLeftReady(true);
+                  }
+                }}
               />
             </MediaColorToggle>
           </motion.div>
@@ -180,6 +215,11 @@ export function StaircaseGallery({
                     fill
                     className="object-cover object-top grayscale transition-[filter] duration-800 lg:group-hover:grayscale-0 group-data-[mobile-color=true]:grayscale-0"
                     priority={currentIndex === 0}
+                    onLoad={() => {
+                      if (currentIndex === 0) {
+                        setRightReady(true);
+                      }
+                    }}
                   />
                 </MediaColorToggle>
               </motion.div>

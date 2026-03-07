@@ -8,7 +8,11 @@ import { useActiveSection } from "@/hooks/use-active-section";
 import { cn } from "@/lib/utils";
 import { MobileMenu } from "./mobile-menu";
 
-export function Navbar() {
+interface NavbarProps {
+  className?: string;
+}
+
+export function Navbar({ className }: NavbarProps) {
   const activeSection = useActiveSection();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -39,6 +43,7 @@ export function Navbar() {
           scrolled
             ? "bg-[var(--color-bg)]/95 backdrop-blur-sm py-5 shadow-sm"
             : "bg-[var(--color-bg)] py-6",
+          className,
         )}
       >
         <div className="container-main flex items-center justify-between lg:grid lg:grid-cols-2 lg:items-center">
