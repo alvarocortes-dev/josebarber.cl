@@ -73,14 +73,14 @@ export default function RootLayout({
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "BarberShop",
-    name: "José Boscán Barbería",
+    name: "José Boscán Barbero Profesional",
     image: `${siteUrl}/media/sucursal.jpeg`,
     url: siteUrl,
-    telephone: "+56956161898",
+    telephone: "+56963120246",
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Nueva Providencia 2327, Local 9 y Local 15",
+      streetAddress: "Nueva Providencia 2592",
       addressLocality: "Providencia",
       addressRegion: "Región Metropolitana",
       addressCountry: "CL",

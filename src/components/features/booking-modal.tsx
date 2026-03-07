@@ -70,7 +70,7 @@ Mensaje: ${message || "Sin mensaje"}
 Gracias!`;
 
     const encodedMessage = encodeURIComponent(waMessage);
-    const waUrl = `https://wa.me/56956161898?text=${encodedMessage}`;
+    const waUrl = `https://wa.me/56963120246?text=${encodedMessage}`;
 
     window.open(waUrl, "_blank");
   };

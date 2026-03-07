@@ -20,8 +20,8 @@ export function BlogPreview() {
               Leones, en <span className="font-semibold">BARBERÍA SUECIA</span>.
             </p>
             <p className="font-serif text-body-lg mb-8 leading-relaxed text-left">
-              <span className="font-semibold">Dirección:</span> Nueva
-              Providencia #2327, Local 9 y Local 15
+              <span className="font-semibold">Dirección:</span>
+              Nueva Providencia #2592
             </p>
           </div>
 

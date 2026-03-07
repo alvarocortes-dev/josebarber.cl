@@ -23,7 +23,7 @@ export function Cta() {
       <p className="font-serif italic text-4xl sm:text-5xl lg:text-8xl leading-none mb-5 lg:mb-6 transition-transform duration-300 group-hover:scale-105 group-hover:text-[var(--color-accent)]">
         Cita
       </p>
-      <span className="inline-flex items-center justify-center min-w-24 sm:min-w-28 h-10 sm:h-12 px-4 sm:px-5 border-2 border-[var(--color-accent)] text-[var(--color-accent)] font-serif text-2xl sm:text-4xl leading-none uppercase rounded-xl">
+      <span className="inline-flex items-center justify-center min-w-24 sm:min-w-28 h-10 sm:h-12 px-4 sm:px-5 border-2 border-[var(--color-accent)] text-[var(--color-accent)] font-serif text-2xl sm:text-2xl leading-none uppercase rounded-xl">
         AQUÍ
       </span>
     </div>
