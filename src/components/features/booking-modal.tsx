@@ -63,10 +63,14 @@ export function BookingModal({
     if (!date || !name || !phoneNumber) return;
 
     const formattedDate = format(date, "dd/MM/yyyy", { locale: es });
+    const formattedPhone = `${countryCode} ${phoneNumber}`;
     const waMessage = `Hola José, consulto por disponibilidad:
+
 Nombre: ${name}
 Fecha: ${formattedDate}
+Teléfono: ${formattedPhone}
 Mensaje: ${message || "Sin mensaje"}
+
 Gracias!`;
 
     const encodedMessage = encodeURIComponent(waMessage);
@@ -144,13 +148,13 @@ Gracias!`;
               htmlFor="name"
               className="font-display uppercase text-xs tracking-wider"
             >
-              Nombre Completo
+              Nombre
             </Label>
             <Input
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Juan Pérez"
+              placeholder="Nombre Apellido"
               className="font-serif"
               required
             />
