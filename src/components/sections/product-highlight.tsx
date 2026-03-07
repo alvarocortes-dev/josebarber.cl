@@ -61,7 +61,7 @@ export function ProductHighlight() {
   return (
     <SectionWrapper
       id="producto"
-      className="py-24 lg:py-32 bg-[var(--color-accent)]"
+      className="py-16 lg:py-24 bg-[var(--color-accent)]"
     >
       <div className="container-main">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
@@ -70,22 +70,25 @@ export function ProductHighlight() {
             <h2 className="text-display-lg font-bold mb-2">
               EMBAJADOR BLACK RABBIT
             </h2>
-            <p className="font-serif text-body-lg mb-8 leading-relaxed text-justify">
-              La calidad de un gran corte también depende de los productos que
-              lo acompañan. Por eso trabajamos con Black Rabbit, una marca
-              chilena especializada en cuidado masculino, creada a partir de
-              ingredientes naturales provenientes del sur de Chile.
-            </p>
-            <p className="font-serif text-body-lg mb-8 leading-relaxed text-justify">
-              Sus productos están desarrollados para ofrecer resultados
-              profesionales en el cuidado del cabello y la barba, combinando
-              formulaciones de origen natural con altos estándares de calidad.
-            </p>
-            <p className="font-serif text-body-lg mb-8 leading-relaxed text-justify">
-              Como barbero, es un orgullo representar a la marca como embajador
-              de Black Rabbit, integrando sus productos en cada servicio para
-              garantizar la mejor experiencia posible para nuestros clientes.
-            </p>
+            <span className="font-serif text-body-lg mb-8 leading-relaxed text-white text-justify">
+              <p>
+                La calidad de un gran corte también depende de los productos que
+                lo acompañan. Por eso trabajamos con Black Rabbit, una marca
+                chilena especializada en cuidado masculino, creada a partir de
+                ingredientes naturales provenientes del sur de Chile.
+              </p>
+              <p>
+                Sus productos están desarrollados para ofrecer resultados
+                profesionales en el cuidado del cabello y la barba, combinando
+                formulaciones de origen natural con altos estándares de calidad.
+              </p>
+              <p>
+                Como barbero, es un orgullo representar a la marca como
+                embajador de Black Rabbit, integrando sus productos en cada
+                servicio para garantizar la mejor experiencia posible para
+                nuestros clientes.
+              </p>
+            </span>
           </div>
 
           {/* Image */}
