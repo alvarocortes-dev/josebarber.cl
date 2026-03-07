@@ -86,3 +86,17 @@ Checklist visual:
 - No deben aparecer filtros erróneos durante la entrada inicial.
 - La transición debe sentirse continua en desktop y mobile.
 - El scroll debe mantener lazy-loading visual en secciones posteriores.
+
+## 8) Validación de sección activa (desktop y mobile)
+
+La sección activa del navbar se calcula con un punto de referencia en viewport y
+actualiza estado en `scroll` y `resize`. Esto evita desalineaciones en mobile
+cuando las secciones se renderizan de forma secuencial.
+
+Checklist visual:
+
+- `INICIO` activo al entrar al sitio.
+- Al pasar a `SERVICIOS`, debe activarse sin saltar a otra sección.
+- Al pasar a `AGENDAR`, debe activarse `#cta`.
+- Al pasar a `SUCURSAL`, debe activarse `#sucursal`.
+- En mobile menu y navbar desktop debe verse la misma sección activa.
