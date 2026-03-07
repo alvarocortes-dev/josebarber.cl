@@ -15,13 +15,9 @@ export function BlogPreview() {
             <h2 className="text-display-lg font-bold mb-2">
               SUCURSAL BARBERÍA SUECIA
             </h2>
-            <p className="font-serif text-body-lg mb-8 leading-[1.35] text-left">
-              Me encuentras en el corazón de Providencia, a pasos de Metro Los
-              Leones, en <span className="font-semibold">BARBERÍA SUECIA</span>.
-            </p>
             <p className="font-serif text-body-lg mb-8 leading-relaxed text-left">
               <span className="font-semibold">Dirección:</span>
-              Nueva Providencia #2592
+              Avenida Los Leones #2592
             </p>
           </div>
 

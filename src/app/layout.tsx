@@ -9,11 +9,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "José Boscán Barbería",
   title: {
-    default: "Barbería en Providencia, Santiago | José Boscán Barbería",
+    default: "Barbero Profesional - José Boscán | Santiago",
     template: "%s | José Boscán",
   },
   description:
-    "Barbería en Providencia, Santiago de Chile. José Boscán ofrece cortes clásicos, fade, degradado y perfilado de barba a pasos de Metro Los Leones.",
+    "Barbero en Providencia, Santiago de Chile. José Boscán ofrece cortes clásicos, fade, degradado y perfilado de barba a pasos de Metro Los Leones.",
   keywords: [
     "barbería en santiago",
     "barbería providencia",
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
     "fade santiago",
     "degradado hombre providencia",
     "perfilado de barba santiago",
-    "barbería metro los leones",
-    "jose boscan barbería",
+    "barbería profesional",
+    "jose boscan barbero",
   ],
   authors: [{ name: "José Boscán" }],
   alternates: {
@@ -34,22 +34,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CL",
     url: siteUrl,
-    siteName: "José Boscán Barbería",
-    title: "Barbería en Providencia, Santiago | José Boscán Barbería",
+    siteName: "José Boscán Barbero Profesional",
+    title: "Barbero Profesional - José Boscán | Santiago",
     description:
       "Cortes clásicos, fade y barba en Providencia, Santiago. Agenda tu cita con José Boscán en Barbería Suecia.",
     images: [
       {
         url: "/media/sucursal.jpeg",
-        alt: "José Boscán Barbería en Providencia, Santiago",
+        alt: "José Boscán Barbero Profesional en Providencia, Santiago",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Barbería en Providencia, Santiago | José Boscán",
-    description:
-      "Barbería en Providencia: cortes, fade y perfilado de barba a pasos de Metro Los Leones.",
+    title: "Barbero Profesional - José Boscán | Santiago",
+    description: "Barbería en Providencia: cortes, fade y perfilado de barba.",
     images: ["/media/sucursal.jpeg"],
   },
   robots: {
@@ -72,7 +71,7 @@ export default function RootLayout({
 }>) {
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
-    "@type": "BarberShop",
+    "@type": "Barbero",
     name: "José Boscán Barbero Profesional",
     image: `${siteUrl}/media/sucursal.jpeg`,
     url: siteUrl,
@@ -80,7 +79,7 @@ export default function RootLayout({
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Nueva Providencia 2592",
+      streetAddress: "Avenida Los Leones 2592",
       addressLocality: "Providencia",
       addressRegion: "Región Metropolitana",
       addressCountry: "CL",
